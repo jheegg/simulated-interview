@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>광교고 3-1 모의면접 꼬리질문 평가표</title>
+    <!-- Tailwind CSS 로드 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans KR & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Noto Sans KR', 'Inter', sans-serif;
+            background-color: #ecfdf5; /* emerald-50 */
+            -webkit-tap-highlight-color: transparent;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .score-btn {
+            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .score-btn:active {
+            transform: scale(0.92);
+        }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col max-w-[500px] mx-auto bg-white shadow-xl border-x border-emerald-100">
+
+    <!-- ========================================== -->
+    <!-- 상단 고정 헤더 영역 -->
+    <!-- ========================================== -->
+    <header class="bg-gradient-to-br from-emerald-600 via-emerald-600 to-teal-700 text-white p-4 pb-3.5 rounded-b-3xl shadow-md sticky top-0 z-30">
+        <!-- 최상단 배지 & 유틸 버튼 -->
+        <div class="flex justify-between items-center gap-1.5 mb-2">
+            <span class="bg-emerald-500/40 text-emerald-50 text-[11px] font-extrabold px-2.5 py-1 rounded-full border border-emerald-300/30 tracking-tight">
+                광교고 3학년 1반 스터디
+            </span>
+            <div class="flex items-center gap-1.5">
+                <button type="button" onclick="openBackupModal()" class="min-h-[36px] text-xs bg-emerald-800/50 hover:bg-emerald-800/70 active:scale-95 text-white px-2.5 py-1.5 rounded-xl font-bold flex items-center gap-1 border border-emerald-400/20 transition">
+                    <span>💾</span> 백업/복원
+                </button>
+                <button type="button" onclick="openPairModal()" class="min-h-[36px] text-xs bg-white text-emerald-800 hover:bg-emerald-50 active:scale-95 px-2.5 py-1.5 rounded-xl font-extrabold flex items-center gap-1 shadow-xs transition">
+                    <span>🤝</span> 짝꿍 & 교대
+                </button>
+                <button type="button" onclick="openTeamModal()" class="min-h-[36px] text-xs bg-emerald-800/50 hover:bg-emerald-800/70 active:scale-95 text-white px-2.5 py-1.5 rounded-xl font-bold flex items-center gap-1 border border-emerald-400/20 transition">
+                    <i data-lucide="users" class="w-3.5 h-3.5"></i> 팀원 수정
+                </button>
+            </div>
+        </div>
+
+        <!-- 메인 타이틀 & 현재 팀원 표시 -->
+        <h1 class="text-xl sm:text-2xl font-black tracking-tight flex items-center gap-1.5">
+            <span>💚 모의면접 꼬리질문 평가표</span>
+        </h1>
+        <div class="flex items-center gap-1.5 mt-1 text-xs text-emerald-100 font-medium" id="header-team-display">
+            <!-- JS로 팀원 이름 표시 -->
+        </div>
+
+        <!-- 메인 3개 내비게이션 탭 -->
+        <nav class="grid grid-cols-3 gap-1.5 mt-3.5 bg-emerald-900/35 p-1.5 rounded-2xl border border-emerald-400/20">
+            <button type="button" onclick="switchTab('EVAL')" id="nav-btn-EVAL"
+                class="min-h-[46px] rounded-xl font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1 transition bg-white text-emerald-800 shadow-sm">
+                <span>📝 실전 채점</span>
+            </button>
+            <button type="button" onclick="switchTab('HISTORY')" id="nav-btn-HISTORY"
+                class="min-h-[46px] rounded-xl font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1 transition text-emerald-100 hover:bg-white/10">
+                <span>📋 누적 기록</span>
+                <span id="history-badge" class="text-[11px] bg-emerald-500/50 px-1.5 py-0.2 rounded-full">0</span>
+            </button>
+            <button type="button" onclick="switchTab('STATS')" id="nav-btn-STATS"
+                class="min-h-[46px] rounded-xl font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1 transition text-emerald-100 hover:bg-white/10">
+                <span>📊 통계 분석</span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- 탭 1: [📝 실전 채점하기] -->
+    <!-- ========================================== -->
+    <main id="view-EVAL" class="flex-1 p-4 space-y-5 pb-32 overflow-y-auto">
+        <!-- 1. 면접 학생 & 평가 학생 선택 카드 -->
+        <section class="bg-emerald-50/70 rounded-3xl p-4 border border-emerald-200/80 space-y-3.5">
+            <div>
+                <label class="block text-xs font-extrabold text-emerald-900 mb-1.5 flex items-center gap-1">
+                    <span>🎓 면접 학생 (답변하는 친구)</span>
+                </label>
+                <div class="grid grid-cols-4 gap-1.5" id="interviewee-selector">
+                    <!-- JS 동적 생성 -->
+                </div>
+            </div>
+
+            <div class="pt-1 border-t border-emerald-200/60">
+                <label class="block text-xs font-extrabold text-teal-900 mb-1.5 flex items-center gap-1">
+                    <span>🧐 평가 학생 (면접관 역할)</span>
+                </label>
+                <div class="grid grid-cols-4 gap-1.5" id="evaluator-selector">
+                    <!-- JS 동적 생성 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. 점수 기준 안내 배지 & 빠른 초기화 -->
+        <div class="bg-white rounded-2xl p-3 border border-emerald-200 shadow-2xs flex flex-col gap-2">
+            <div class="flex justify-between items-center">
+                <span class="text-xs font-black text-emerald-800 flex items-center gap-1">
+                    <i data-lucide="info" class="w-3.5 h-3.5 text-emerald-600"></i> 점수 기준 안내
+                </span>
+                <button type="button" onclick="resetCurrentForm()" class="text-[11px] font-bold text-slate-500 hover:text-emerald-700 bg-slate-100 hover:bg-emerald-50 px-2.5 py-1 rounded-lg transition">
+                    점수 초기화
+                </button>
+            </div>
+            <div class="grid grid-cols-5 gap-1 text-center text-[11px] font-bold">
+                <div class="bg-emerald-600 text-white py-1 rounded-lg">5 매우만족</div>
+                <div class="bg-emerald-100 text-emerald-800 py-1 rounded-lg">4 만족</div>
+                <div class="bg-slate-100 text-slate-700 py-1 rounded-lg">3 보통</div>
+                <div class="bg-amber-100 text-amber-800 py-1 rounded-lg">2 미흡</div>
+                <div class="bg-rose-100 text-rose-800 py-1 rounded-lg">1 매우미흡</div>
+            </div>
+        </div>
+
+        <!-- 3. 4개 영역별 공식 평가 문항 (15문항 + 사용자 추가 문항) -->
+        <div id="evaluation-questions-container" class="space-y-5">
+            <!-- JS로 영역별 카드 렌더링 -->
+        </div>
+
+        <!-- 4. 우리 팀 추가 평가 기준 버튼 -->
+        <div class="bg-emerald-50/60 border-2 border-dashed border-emerald-300 rounded-3xl p-4 text-center">
+            <p class="text-xs font-bold text-emerald-800 mb-2">우리 팀만의 꼬리질문 평가 기준을 더 추가할까요?</p>
+            <button type="button" onclick="openAddQuestionModal()" class="w-full min-h-[48px] bg-white hover:bg-emerald-50 active:scale-95 text-emerald-700 font-extrabold text-sm rounded-2xl border border-emerald-300 shadow-2xs flex items-center justify-center gap-1.5 transition">
+                <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                <span>우리 팀 추가 기준 문항 만들기</span>
+            </button>
+        </div>
+
+        <!-- 5. 서술형 피드백 입력창 2개 -->
+        <section class="bg-white rounded-3xl p-4 border-2 border-emerald-100 shadow-xs space-y-4">
+            <h3 class="text-base font-black text-emerald-900 flex items-center gap-1.5">
+                <span>✍️ 종합 피드백 작성</span>
+            </h3>
+
+            <div>
+                <label for="feedback-good" class="block text-xs font-extrabold text-emerald-700 mb-1.5">
+                    👍 잘한 점 (구체적인 답변이나 태도 중심)
+                </label>
+                <textarea id="feedback-good" rows="3" placeholder="예: 두 번째 꼬리질문에서 생기부 탐구 동기와 전공 개념을 논리적으로 잘 연결해서 답변함!"
+                    class="w-full p-3.5 bg-emerald-50/50 border border-emerald-200 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 leading-relaxed"></textarea>
+            </div>
+
+            <div>
+                <label for="feedback-improve" class="block text-xs font-extrabold text-amber-700 mb-1.5">
+                    💡 보완할 점 (어떤 부분을 어떻게 개선하면 좋을지)
+                </label>
+                <textarea id="feedback-improve" rows="3" placeholder="예: 압박 질문이 들어왔을 때 말끝이 살짝 흐려지므로, 핵심 결론부터 두괄식으로 말하면 훨씬 좋을 듯!"
+                    class="w-full p-3.5 bg-amber-50/40 border border-amber-200 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 leading-relaxed"></textarea>
+            </div>
+        </section>
+
+        <!-- 하단 고정 실시간 총점 & 저장 버튼 바 -->
+        <div class="fixed bottom-0 left-0 right-0 max-w-[500px] mx-auto p-3.5 bg-white/95 backdrop-blur-md border-t border-emerald-100 shadow-lg z-20 flex items-center gap-3">
+            <div class="bg-emerald-50 border border-emerald-200 px-3.5 py-2 rounded-2xl shrink-0">
+                <span class="block text-[10px] font-extrabold text-emerald-700">실시간 총점</span>
+                <div class="text-lg font-black text-emerald-900 leading-tight">
+                    <span id="live-score">0</span><span class="text-xs font-bold text-emerald-600"> / <span id="live-max-score">75</span>점</span>
+                </div>
+            </div>
+            <button type="button" onclick="saveEvaluation()" class="flex-1 min-h-[52px] bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-black text-base rounded-2xl shadow-md shadow-emerald-200 flex items-center justify-center gap-1.5 transition">
+                <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                <span>평가 결과 저장하기</span>
+            </button>
+        </div>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- 탭 2: [📋 누적 평가 기록] -->
+    <!-- ========================================== -->
+    <main id="view-HISTORY" class="flex-1 flex-col hidden pb-12">
+        <!-- 면접 학생별 필터 바 -->
+        <div class="px-4 py-3 bg-white border-b border-emerald-100 sticky top-[156px] z-20">
+            <div class="flex gap-1.5 overflow-x-auto no-scrollbar" id="history-filter-tabs">
+                <!-- JS 동적 렌더링 -->
+            </div>
+        </div>
+
+        <!-- 저장된 평가표 리스트 -->
+        <div class="p-4 space-y-4 overflow-y-auto" id="history-list-container">
+            <!-- JS 동적 렌더링 -->
+        </div>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- 탭 3: [📊 누적 통계 대시보드] -->
+    <!-- ========================================== -->
+    <main id="view-STATS" class="flex-1 p-4 space-y-5 pb-12 overflow-y-auto hidden bg-emerald-50/40">
+        <!-- 1. 우리 팀 전체 요약 -->
+        <section class="bg-white rounded-3xl p-5 shadow-xs border border-emerald-100">
+            <h2 class="text-base font-black text-emerald-900 mb-3 flex items-center gap-1.5">
+                <span>🏆 광교고 3-1 스터디 누적 요약</span>
+            </h2>
+            <div class="grid grid-cols-3 gap-2 text-center" id="stats-overview">
+                <!-- JS 동적 렌더링 -->
+            </div>
+        </section>
+
+        <!-- 2. 학생별 누적 성적 비교 -->
+        <section class="bg-white rounded-3xl p-5 shadow-xs border border-emerald-100">
+            <div class="flex justify-between items-center mb-3">
+                <h2 class="text-base font-black text-emerald-900">👥 팀원별 누적 평가 성적</h2>
+                <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">100점 환산 기준</span>
+            </div>
+            <div class="space-y-3.5" id="stats-members">
+                <!-- JS 동적 렌더링 -->
+            </div>
+        </section>
+
+        <!-- 3. 4개 영역별 평균 달성률 분석 -->
+        <section class="bg-white rounded-3xl p-5 shadow-xs border border-emerald-100 space-y-4">
+            <div>
+                <h2 class="text-base font-black text-emerald-900 mb-1">🎯 4대 평가 영역별 평균 달성률</h2>
+                <p class="text-xs text-slate-500">팀 전체 또는 특정 학생을 선택해 강점과 보완 영역을 확인해요!</p>
+            </div>
+            <!-- 통계 대상 학생 필터 버튼 -->
+            <div class="flex gap-1.5 overflow-x-auto no-scrollbar" id="stats-member-filter">
+                <!-- JS 동적 렌더링 -->
+            </div>
+            <div class="space-y-4" id="stats-categories">
+                <!-- JS 동적 렌더링 -->
+            </div>
+            <!-- 선택된 학생의 최근 보완할 점 모아보기 -->
+            <div id="stats-recent-feedback" class="pt-3 border-t border-emerald-100">
+                <!-- JS 동적 렌더링 -->
+            </div>
+        </section>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- 모달 1: 2인 1조 짝꿍 매칭 & 공수 교대 모달 -->
+    <!-- ========================================== -->
+    <div id="pair-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md rounded-3xl p-6 shadow-2xl">
+            <div class="flex justify-between items-center mb-3">
+                <h2 class="text-lg font-black text-emerald-900 flex items-center gap-1.5">
+                    <span>🤝 2인 1조 짝꿍 & 공수 교대</span>
+                </h2>
+                <button type="button" onclick="closeModal('pair-modal')" class="p-2 bg-slate-100 rounded-full text-slate-500">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <p class="text-xs text-slate-600 mb-4 leading-relaxed">
+                조별로 <strong>면접관(평가 학생) ↔ 면접 학생</strong> 역할을 번갈아 연습하고, 아래 버튼으로 바로 채점표에 적용할 수 있어요!
+            </p>
+            
+            <div id="pair-cards" class="space-y-3 mb-5">
+                <!-- JS 렌더링 -->
+            </div>
+
+            <div class="flex gap-2">
+                <button type="button" onclick="shufflePairs()" class="flex-1 min-h-[48px] bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-extrabold text-sm rounded-2xl flex items-center justify-center gap-1.5 transition">
+                    <i data-lucide="shuffle" class="w-4 h-4"></i> 짝 다시 섞기
+                </button>
+                <button type="button" onclick="swapRoles()" class="flex-1 min-h-[48px] bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm rounded-2xl flex items-center justify-center gap-1.5 transition">
+                    <span>🔄</span> 공수 교대!
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 모달 2: 팀원 4명 이름 설정 모달 -->
+    <!-- ========================================== -->
+    <div id="team-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md rounded-3xl p-6 shadow-2xl">
+            <div class="flex justify-between items-center mb-3">
+                <h2 class="text-lg font-black text-emerald-900">스터디 팀원 4명 이름 수정</h2>
+                <button type="button" onclick="closeModal('team-modal')" class="p-2 bg-slate-100 rounded-full text-slate-500">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <p class="text-xs text-slate-500 mb-4">친구들 이름을 수정하면 기존 누적 기록과 통계에도 자동으로 반영됩니다.</p>
+            <form onsubmit="saveTeamNames(event)" class="space-y-4">
+                <div class="grid grid-cols-2 gap-3" id="team-inputs-container">
+                    <!-- JS 렌더링 -->
+                </div>
+                <div class="flex gap-2 pt-2">
+                    <button type="button" onclick="resetAllToDefault()" class="min-h-[48px] px-3.5 bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold rounded-2xl text-xs">
+                        초기 샘플 복원
+                    </button>
+                    <button type="submit" class="flex-1 min-h-[48px] bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-2xl text-sm shadow-md">
+                        저장하기
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 모달 3: 우리 팀 추가 기준 문항 만들기 모달 -->
+    <!-- ========================================== -->
+    <div id="add-q-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-lg font-black text-emerald-900">➕ 우리 팀 추가 평가 기준</h2>
+                <button type="button" onclick="closeModal('add-q-modal')" class="p-2 bg-slate-100 rounded-full text-slate-500">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form onsubmit="handleAddCustomQuestion(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-extrabold text-slate-700 mb-1.5">평가 영역 선택</label>
+                    <select id="custom-q-category" class="w-full min-h-[48px] p-3 bg-emerald-50 border border-emerald-200 rounded-2xl font-bold text-sm text-emerald-900 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <option value="답변의 논리성">🧠 답변의 논리성</option>
+                        <option value="생기부 이해">📘 생기부 이해</option>
+                        <option value="전공 적합성">🎓 전공 적합성</option>
+                        <option value="태도 및 상황 대치 능력">💬 태도 및 상황 대치 능력</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-extrabold text-slate-700 mb-1.5">새 평가 기준 문항 (필수)</label>
+                    <input type="text" id="custom-q-text" required placeholder="예: 답변 시간이 1분을 넘기지 않고 핵심만 간결하게 말하는가?"
+                        class="w-full min-h-[48px] p-3.5 bg-slate-50 border border-slate-200 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                </div>
+                <button type="submit" class="w-full min-h-[52px] bg-emerald-600 hover:bg-emerald-700 text-white font-black rounded-2xl shadow-md text-base transition">
+                    채점표에 문항 추가하기
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 모달 4: 데이터 백업 & 복원 모달 -->
+    <!-- ========================================== -->
+    <div id="backup-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl space-y-4">
+            <div class="flex justify-between items-center">
+                <h2 class="text-lg font-black text-emerald-900 flex items-center gap-1.5">
+                    <span>💾 데이터 백업 및 복원</span>
+                </h2>
+                <button type="button" onclick="closeModal('backup-modal')" class="p-2 bg-slate-100 rounded-full text-slate-500">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+                미리보기 창을 닫거나 다른 스마트폰으로 데이터를 옮길 때 아래 <strong>백업 코드</strong>를 카톡 나와의 채팅방에 저장해 두고, 나중에 붙여넣어 1초 만에 복원할 수 있어요!
+            </p>
+
+            <!-- 1. 백업하기 -->
+            <div class="bg-emerald-50/80 p-3.5 rounded-2xl border border-emerald-200 space-y-2">
+                <span class="block text-xs font-black text-emerald-900">1️⃣ 현재 누적 데이터 백업하기</span>
+                <textarea id="backup-export-text" rows="2" readonly
+                    class="w-full p-2.5 bg-white border border-emerald-200 rounded-xl text-[11px] font-mono text-slate-600 focus:outline-none"></textarea>
+                <div class="flex gap-2">
+                    <button type="button" onclick="copyBackupCode()" class="flex-1 min-h-[42px] bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs rounded-xl flex items-center justify-center gap-1 transition">
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i> 백업 코드 복사
+                    </button>
+                    <button type="button" onclick="downloadBackupFile()" class="min-h-[42px] px-3 bg-white hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-extrabold text-xs rounded-xl flex items-center justify-center gap-1 transition">
+                        <i data-lucide="download" class="w-3.5 h-3.5"></i> 파일 저장
+                    </button>
+                </div>
+            </div>
+
+            <!-- 2. 복원하기 -->
+            <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-2">
+                <span class="block text-xs font-black text-slate-800">2️⃣ 백업 코드 붙여넣어 복원하기</span>
+                <textarea id="backup-import-text" rows="2" placeholder="이전에 복사해 둔 백업 코드({ &quot;teamMembers&quot;... })를 여기에 붙여넣으세요."
+                    class="w-full p-2.5 bg-white border border-slate-300 rounded-xl text-xs font-mono focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+                <button type="button" onclick="restoreBackupCode()" class="w-full min-h-[44px] bg-slate-800 hover:bg-slate-900 text-white font-extrabold text-xs rounded-xl flex items-center justify-center gap-1.5 transition">
+                    <i data-lucide="upload" class="w-3.5 h-3.5"></i> 데이터 즉시 복원하기
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 클립보드 복사 헬퍼 & 토스트 메시지 -->
+    <textarea id="clipboard-helper" class="sr-only" aria-hidden="true"></textarea>
+    <div id="toast" class="fixed top-5 left-1/2 transform -translate-x-1/2 bg-slate-900/95 text-white px-5 py-3 rounded-full text-xs sm:text-sm font-extrabold shadow-xl z-50 transition-opacity duration-300 opacity-0 pointer-events-none whitespace-nowrap">
+        알림
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. 광교고 3-1 공식 평가표 데이터 구조 & 초기 샘플
+        // ==========================================
+        const DEFAULT_TEAM = ['기주', '예은', '지원', '정민'];
+
+        const CATEGORY_INFO = [
+            { name: '답변의 논리성', icon: '🧠', badge: 'bg-emerald-100 text-emerald-800', bar: 'bg-emerald-500' },
+            { name: '생기부 이해', icon: '📘', badge: 'bg-teal-100 text-teal-800', bar: 'bg-teal-500' },
+            { name: '전공 적합성', icon: '🎓', badge: 'bg-green-100 text-green-800', bar: 'bg-green-600' },
+            { name: '태도 및 상황 대치 능력', icon: '💬', badge: 'bg-lime-100 text-lime-800', bar: 'bg-lime-600' }
+        ];
+
+        // 광교고 3학년 1반 실전 모의면접 꼬리질문 평가표(최종) 공식 15문항
+        const OFFICIAL_QUESTIONS = [
+            // 답변의 논리성 (5문항)
+            { id: 'q1', category: '답변의 논리성', text: '꼬리질문의 의도에 맞게 답변하는가?', isOfficial: true },
+            { id: 'q2', category: '답변의 논리성', text: '앞의 답변과 모순되는 부분이 없는가?', isOfficial: true },
+            { id: 'q3', category: '답변의 논리성', text: '앞선 답변을 단순히 반복하지 않고 내용을 추가하거나 심화하였는가?', isOfficial: true },
+            { id: 'q4', category: '답변의 논리성', text: '자신의 선택이나 판단을 물어볼 때 근거를 들어 분명하게 답변하는가?', isOfficial: true },
+            { id: 'q5', category: '답변의 논리성', text: '세 번째 꼬리질문까지 막힘없이 대답하는가?', isOfficial: true },
+
+            // 생기부 이해 (3문항)
+            { id: 'q6', category: '생기부 이해', text: '생기부에 적혀있는 내용을 정확하게 답변하는가?', isOfficial: true },
+            { id: 'q7', category: '생기부 이해', text: '생기부 활동에서 갈등이 생겼을 때 자신의 실제 역할과 태도가 드러나는가?', isOfficial: true },
+            { id: 'q8', category: '생기부 이해', text: '생기부 내용을 실제 이슈에 적용하여 설명할 수 있는가?', isOfficial: true },
+
+            // 전공 적합성 (2문항)
+            { id: 'q9', category: '전공 적합성', text: '전공 학과에 대한 이해를 바탕으로 답변하는가?', isOfficial: true },
+            { id: 'q10', category: '전공 적합성', text: '자신의 지원 학과와 연결되는 내용으로 답변하였는가?', isOfficial: true },
+
+            // 태도 및 상황 대치 능력 (5문항)
+            { id: 'q11', category: '태도 및 상황 대치 능력', text: '답변을 못할 때 당황하지 않고 침착하게 답변하는가?', isOfficial: true },
+            { id: 'q12', category: '태도 및 상황 대치 능력', text: '아이컨택을 잘하고, 자신감 있게 대답하는가?', isOfficial: true },
+            { id: 'q13', category: '태도 및 상황 대치 능력', text: '말의 끝을 명확하게 마무리하는가?', isOfficial: true },
+            { id: 'q14', category: '태도 및 상황 대치 능력', text: '면접관이 답변을 끊을 때 적절하게 대처하는가?', isOfficial: true },
+            { id: 'q15', category: '태도 및 상황 대치 능력', text: '내용을 기계적으로 말하지 않고 자연스럽게 답변하는가?', isOfficial: true }
+        ];
+
+        // 초기 예시 평가 기록 2건
+        const SAMPLE_RECORDS = [
+            {
+                id: 1700000001,
+                date: '2026. 12. 03. 오후 4:20',
+                interviewee: '기주',
+                evaluator: '예은',
+                scores: {
+                    q1: 5, q2: 5, q3: 4, q4: 5, q5: 4,
+                    q6: 5, q7: 4, q8: 4,
+                    q9: 5, q10: 5,
+                    q11: 4, q12: 5, q13: 4, q14: 4, q15: 5
+                },
+                totalScore: 68,
+                maxScore: 75,
+                goodPoint: '생기부 심화 탐구 보고서 내용을 정확히 숙지하고 있고, 지원 학과 전공 개념과 연결해 근거를 들어 답변한 점이 매우 인상적이었음!',
+                improvePoint: '세 번째 압박 꼬리질문에서 생각을 정리하느라 첫 문장이 조금 길어졌는데, 결론부터 짧게 말하고 부연 설명하면 완벽할 듯!'
+            },
+            {
+                id: 1700000002,
+                date: '2026. 12. 03. 오후 4:45',
+                interviewee: '지원',
+                evaluator: '정민',
+                scores: {
+                    q1: 4, q2: 4, q3: 4, q4: 4, q5: 3,
+                    q6: 5, q7: 5, q8: 3,
+                    q9: 4, q10: 4,
+                    q11: 4, q12: 5, q13: 5, q14: 4, q15: 4
+                },
+                totalScore: 62,
+                maxScore: 75,
+                goodPoint: '조별 프로젝트 갈등 해결 과정에서 본인이 맡은 실제 역할과 태도가 구체적으로 잘 드러났고, 시선 처리와 말끝 마무리가 매우 깔끔함.',
+                improvePoint: '생기부 탐구 주제를 최근 사회 이슈와 연결해서 설명해 보라는 응용 꼬리질문에 대비해 시사 사례 1~2가지를 더 준비해 보자!'
+            }
+        ];
+
+        // LocalStorage 키
+        const STORAGE_KEYS = {
+            TEAM: 'gg_high_3_1_team_v2',
+            CUSTOM_Q: 'gg_high_3_1_custom_q_v2',
+            RECORDS: 'gg_high_3_1_records_v2'
+        };
+
+        // 안전하게 JSON 파싱하는 헬퍼 함수
+        function loadStorageData(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch (e) {
+                return fallback;
+            }
+        }
+
+        // 앱 상태 변수
+        let teamMembers = loadStorageData(STORAGE_KEYS.TEAM, [...DEFAULT_TEAM]);
+        let customQuestions = loadStorageData(STORAGE_KEYS.CUSTOM_Q, []);
+        let records = loadStorageData(STORAGE_KEYS.RECORDS, [...SAMPLE_RECORDS]);
+
+        let currentTab = 'EVAL';
+        let selectedInterviewee = teamMembers[0];
+        let selectedEvaluator = teamMembers[1];
+        let currentScores = {}; // { q1: 4, ... }
+        let historyFilter = 'ALL';
+        let statsTargetFilter = 'ALL';
+        let expandedRecordIds = new Set();
+        let currentPairs = [
+            { interviewer: teamMembers[1], student: teamMembers[0] },
+            { interviewer: teamMembers[3], student: teamMembers[2] }
+        ];
+
+        // ==========================================
+        // 2. 초기화 & 데이터 유틸
+        // ==========================================
+        function getAllQuestions() {
+            return [...OFFICIAL_QUESTIONS, ...customQuestions];
+        }
+
+        function initDefaultScores() {
+            const allQ = getAllQuestions();
+            currentScores = {};
+            allQ.forEach(q => {
+                currentScores[q.id] = 4; // 기본 4점(만족) 세팅으로 빠른 채점 지원
+            });
+        }
+
+        function saveToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEYS.TEAM, JSON.stringify(teamMembers));
+                localStorage.setItem(STORAGE_KEYS.CUSTOM_Q, JSON.stringify(customQuestions));
+                localStorage.setItem(STORAGE_KEYS.RECORDS, JSON.stringify(records));
+            } catch (e) {
+                console.error('로컬 저장소 저장 실패:', e);
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('opacity-0');
+            toast.classList.add('opacity-100');
+            setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0');
+            }, 2200);
+        }
+
+        function updateHeaderInfo() {
+            document.getElementById('header-team-display').innerHTML = `
+                <span class="bg-emerald-500/30 px-2 py-0.5 rounded-md">팀원: ${teamMembers.join(' · ')}</span>
+            `;
+            document.getElementById('history-badge').textContent = records.length;
+        }
+
+        // ==========================================
+        // 3. 화면 내비게이션 탭 전환
+        // ==========================================
+        function switchTab(tabName) {
+            currentTab = tabName;
+            const tabs = ['EVAL', 'HISTORY', 'STATS'];
+
+            tabs.forEach(t => {
+                const viewEl = document.getElementById(`view-${t}`);
+                const btnEl = document.getElementById(`nav-btn-${t}`);
+                if (t === tabName) {
+                    viewEl.classList.remove('hidden');
+                    if (t === 'HISTORY') viewEl.classList.add('flex');
+                    btnEl.className = 'min-h-[46px] rounded-xl font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1 transition bg-white text-emerald-800 shadow-sm';
+                } else {
+                    viewEl.classList.add('hidden');
+                    if (t === 'HISTORY') viewEl.classList.remove('flex');
+                    btnEl.className = 'min-h-[46px] rounded-xl font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1 transition text-emerald-100 hover:bg-white/10';
+                }
+            });
+
+            if (tabName === 'EVAL') {
+                renderEvalTab();
+            } else if (tabName === 'HISTORY') {
+                renderHistoryTab();
+            } else if (tabName === 'STATS') {
+                renderStatsDashboard();
+            }
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        // ==========================================
+        // 4. [탭 1: 실전 채점하기] 렌더링 및 상호작용
+        // ==========================================
+        function selectInterviewee(name) {
+            selectedInterviewee = name;
+            // 면접 학생과 평가 학생이 겹치면 평가 학생 자동 변경
+            if (selectedEvaluator === name) {
+                selectedEvaluator = teamMembers.find(m => m !== name) || teamMembers[0];
+            }
+            renderRoleSelectors();
+        }
+
+        function selectEvaluator(name) {
+            selectedEvaluator = name;
+            if (selectedInterviewee === name) {
+                selectedInterviewee = teamMembers.find(m => m !== name) || teamMembers[0];
+            }
+            renderRoleSelectors();
+        }
+
+        function renderRoleSelectors() {
+            const intervieweeEl = document.getElementById('interviewee-selector');
+            const evaluatorEl = document.getElementById('evaluator-selector');
+
+            intervieweeEl.innerHTML = teamMembers.map(member => {
+                const active = selectedInterviewee === member;
+                return `
+                    <button type="button" onclick="selectInterviewee('${member}')"
+                        class="min-h-[44px] rounded-2xl font-extrabold text-xs sm:text-sm transition ${
+                            active
+                            ? 'bg-emerald-600 text-white shadow-sm ring-2 ring-emerald-300'
+                            : 'bg-white text-slate-600 border border-emerald-200/70 hover:bg-emerald-50'
+                        }">
+                        ${member}
+                    </button>
+                `;
+            }).join('');
+
+            evaluatorEl.innerHTML = teamMembers.map(member => {
+                const active = selectedEvaluator === member;
+                return `
+                    <button type="button" onclick="selectEvaluator('${member}')"
+                        class="min-h-[44px] rounded-2xl font-extrabold text-xs sm:text-sm transition ${
+                            active
+                            ? 'bg-teal-700 text-white shadow-sm ring-2 ring-teal-300'
+                            : 'bg-white text-slate-600 border border-emerald-200/70 hover:bg-teal-50'
+                        }">
+                        ${member}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function setQuestionScore(qId, score) {
+            currentScores[qId] = score;
+            // 해당 문항의 버튼 5개만 빠르게 시각 업데이트
+            for (let s = 1; s <= 5; s++) {
+                const btn = document.getElementById(`btn-${qId}-${s}`);
+                if (!btn) continue;
+                if (s === score) {
+                    btn.className = 'score-btn min-h-[44px] rounded-xl font-black text-sm bg-emerald-600 text-white shadow-sm ring-2 ring-emerald-200';
+                } else {
+                    btn.className = 'score-btn min-h-[44px] rounded-xl font-bold text-sm bg-slate-50 text-slate-500 border border-slate-200 hover:bg-emerald-50 hover:text-emerald-700';
+                }
+            }
+            updateLiveTotalScore();
+        }
+
+        function updateLiveTotalScore() {
+            const allQ = getAllQuestions();
+            let sum = 0;
+            allQ.forEach(q => {
+                sum += (currentScores[q.id] || 0);
+            });
+            document.getElementById('live-score').textContent = sum;
+            document.getElementById('live-max-score').textContent = allQ.length * 5;
+        }
+
+        function renderEvalQuestions() {
+            const container = document.getElementById('evaluation-questions-container');
+            const allQ = getAllQuestions();
+
+            container.innerHTML = CATEGORY_INFO.map(cat => {
+                const catQuestions = allQ.filter(q => q.category === cat.name);
+                if (catQuestions.length === 0) return '';
+
+                return `
+                    <section class="bg-white rounded-3xl p-4 border border-emerald-100 shadow-xs space-y-4">
+                        <div class="flex items-center justify-between pb-2.5 border-b border-emerald-50">
+                            <span class="px-3 py-1 rounded-full text-xs font-black ${cat.badge}">
+                                ${cat.icon} ${cat.name}
+                            </span>
+                            <span class="text-[11px] font-bold text-slate-400">${catQuestions.length}문항</span>
+                        </div>
+
+                        <div class="space-y-4">
+                            ${catQuestions.map((q, idx) => {
+                                const selectedScore = currentScores[q.id] || 0;
+                                return `
+                                    <div class="pb-3.5 border-b border-slate-100 last:border-b-0 last:pb-0">
+                                        <div class="flex items-start justify-between gap-2 mb-2.5">
+                                            <p class="text-sm font-bold text-slate-800 leading-snug">
+                                                <span class="text-emerald-600 font-black mr-1">${idx + 1}.</span>${q.text}
+                                            </p>
+                                            ${!q.isOfficial ? `
+                                                <button type="button" onclick="deleteCustomQuestion('${q.id}')" class="text-slate-300 hover:text-rose-500 p-1 shrink-0" title="추가 문항 삭제">
+                                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                                </button>
+                                            ` : ''}
+                                        </div>
+                                        <div class="grid grid-cols-5 gap-1.5">
+                                            ${[1, 2, 3, 4, 5].map(score => {
+                                                const isSelected = selectedScore === score;
+                                                return `
+                                                    <button type="button" id="btn-${q.id}-${score}" onclick="setQuestionScore('${q.id}', ${score})"
+                                                        class="score-btn min-h-[44px] rounded-xl text-sm ${
+                                                            isSelected
+                                                            ? 'font-black bg-emerald-600 text-white shadow-sm ring-2 ring-emerald-200'
+                                                            : 'font-bold bg-slate-50 text-slate-500 border border-slate-200 hover:bg-emerald-50 hover:text-emerald-700'
+                                                        }">
+                                                        ${score}점
+                                                    </button>
+                                                `;
+                                            }).join('')}
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </section>
+                `;
+            }).join('');
+
+            updateLiveTotalScore();
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function renderEvalTab() {
+            renderRoleSelectors();
+            renderEvalQuestions();
+        }
+
+        function resetCurrentForm() {
+            initDefaultScores();
+            document.getElementById('feedback-good').value = '';
+            document.getElementById('feedback-improve').value = '';
+            renderEvalQuestions();
+            showToast('점수와 피드백 입력칸을 초기화했어요!');
+        }
+
+        function saveEvaluation() {
+            const allQ = getAllQuestions();
+            let totalScore = 0;
+            const scoreSnapshot = {};
+
+            for (const q of allQ) {
+                const s = currentScores[q.id];
+                if (!s) {
+                    showToast('모든 평가 문항의 점수를 선택해 주세요!');
+                    return;
+                }
+                scoreSnapshot[q.id] = s;
+                totalScore += s;
+            }
+
+            const goodPoint = document.getElementById('feedback-good').value.trim();
+            const improvePoint = document.getElementById('feedback-improve').value.trim();
+
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('ko-KR', { year: 'numeric', month: '2-digit', day: '2-digit' }) + ' ' +
+                            now.toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' });
+
+            const newRecord = {
+                id: Date.now(),
+                date: dateStr,
+                interviewee: selectedInterviewee,
+                evaluator: selectedEvaluator,
+                scores: scoreSnapshot,
+                totalScore: totalScore,
+                maxScore: allQ.length * 5,
+                goodPoint: goodPoint || '작성된 잘한 점 메모가 없습니다.',
+                improvePoint: improvePoint || '작성된 보완할 점 메모가 없습니다.'
+            };
+
+            records.unshift(newRecord);
+            saveToStorage();
+            updateHeaderInfo();
+
+            // 피드백 입력칸 비우고 누적 기록 탭으로 이동하여 결과 확인
+            document.getElementById('feedback-good').value = '';
+            document.getElementById('feedback-improve').value = '';
+            historyFilter = 'ALL';
+            expandedRecordIds.add(newRecord.id);
+            switchTab('HISTORY');
+            showToast(`🎉 ${newRecord.interviewee} 학생의 평가표가 저장되었어요!`);
+        }
+
+        // ==========================================
+        // 5. [탭 2: 누적 기록] 렌더링 및 카톡 복사
+        // ==========================================
+        function setHistoryFilter(filter) {
+            historyFilter = filter;
+            renderHistoryTab();
+        }
+
+        function toggleRecordDetail(id) {
+            if (expandedRecordIds.has(id)) {
+                expandedRecordIds.delete(id);
+            } else {
+                expandedRecordIds.add(id);
+            }
+            renderHistoryList();
+        }
+
+        function deleteRecord(id) {
+            records = records.filter(r => r.id !== id);
+            saveToStorage();
+            updateHeaderInfo();
+            renderHistoryTab();
+            showToast('평가 기록이 삭제되었습니다.');
+        }
+
+        function copyRecordForKakao(id) {
+            const rec = records.find(r => r.id === id);
+            if (!rec) return;
+
+            const allQ = getAllQuestions();
+            const catLines = CATEGORY_INFO.map(cat => {
+                const catQs = allQ.filter(q => q.category === cat.name);
+                let earned = 0;
+                let max = 0;
+                catQs.forEach(q => {
+                    if (rec.scores[q.id] !== undefined) {
+                        earned += rec.scores[q.id];
+                        max += 5;
+                    }
+                });
+                return `• ${cat.name}: ${earned}/${max}점`;
+            }).join('\n');
+
+            const text = `[광교고 3-1 모의면접 꼬리질문 평가표]\n` +
+                         `📅 일시: ${rec.date}\n` +
+                         `🎓 면접 학생: ${rec.interviewee} / 🧐 평가 학생: ${rec.evaluator}\n` +
+                         `🏆 총점: ${rec.totalScore} / ${rec.maxScore}점 (${Math.round((rec.totalScore / rec.maxScore) * 100)}점)\n\n` +
+                         `[영역별 점수]\n${catLines}\n\n` +
+                         `👍 잘한 점:\n${rec.goodPoint}\n\n` +
+                         `💡 보완할 점:\n${rec.improvePoint}`;
+
+            const helper = document.getElementById('clipboard-helper');
+            helper.value = text;
+            helper.select();
+            try {
+                document.execCommand('copy');
+                showToast('📋 카톡 공유용 평가표가 복사되었어요!');
+            } catch (err) {
+                showToast('복사에 실패했습니다. 다시 시도해 주세요.');
+            }
+        }
+
+        function renderHistoryTab() {
+            // 상단 필터 탭
+            const filters = ['ALL', ...teamMembers];
+            document.getElementById('history-filter-tabs').innerHTML = filters.map(f => {
+                const count = f === 'ALL' ? records.length : records.filter(r => r.interviewee === f).length;
+                const isActive = historyFilter === f;
+                return `
+                    <button type="button" onclick="setHistoryFilter('${f}')"
+                        class="min-h-[40px] px-3.5 py-1.5 rounded-2xl font-extrabold text-xs whitespace-nowrap flex items-center gap-1.5 transition ${
+                            isActive
+                            ? 'bg-emerald-600 text-white shadow-xs'
+                            : 'bg-emerald-50 text-emerald-800 hover:bg-emerald-100'
+                        }">
+                        <span>${f === 'ALL' ? '전체 기록' : '🎓 ' + f}</span>
+                        <span class="text-[11px] px-1.5 py-0.2 rounded-full ${isActive ? 'bg-emerald-500 text-white' : 'bg-white text-emerald-700'}">${count}</span>
+                    </button>
+                `;
+            }).join('');
+
+            renderHistoryList();
+        }
+
+        function renderHistoryList() {
+            const container = document.getElementById('history-list-container');
+            const filtered = historyFilter === 'ALL'
+                ? records
+                : records.filter(r => r.interviewee === historyFilter);
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-14 px-4 bg-emerald-50/50 rounded-3xl border-2 border-dashed border-emerald-200">
+                        <div class="text-4xl mb-2">📝</div>
+                        <p class="font-extrabold text-emerald-900">아직 누적된 평가 기록이 없어요!</p>
+                        <p class="text-xs text-emerald-700 mt-1">[실전 채점] 탭에서 친구의 모의면접을 평가하고 저장해 보세요.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const allQ = getAllQuestions();
+
+            container.innerHTML = filtered.map(rec => {
+                const percent = Math.round((rec.totalScore / rec.maxScore) * 100);
+                const isExpanded = expandedRecordIds.has(rec.id);
+
+                // 영역별 요약 뱃지 계산
+                const catBadges = CATEGORY_INFO.map(cat => {
+                    const catQs = allQ.filter(q => q.category === cat.name);
+                    let earned = 0;
+                    let max = 0;
+                    catQs.forEach(q => {
+                        if (rec.scores[q.id] !== undefined) {
+                            earned += rec.scores[q.id];
+                            max += 5;
+                        }
+                    });
+                    return `<span class="text-[11px] font-bold bg-slate-50 border border-slate-200/80 text-slate-700 px-2 py-1 rounded-lg">${cat.icon} ${cat.name.split(' ')[0]} <strong class="text-emerald-700">${earned}/${max}</strong></span>`;
+                }).join('');
+
+                return `
+                    <article class="bg-white rounded-3xl p-4 border-2 border-emerald-100 shadow-xs space-y-3">
+                        <!-- 카드 상단 메타 정보 -->
+                        <div class="flex justify-between items-start gap-2">
+                            <div>
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <span class="bg-emerald-600 text-white text-xs font-black px-2.5 py-1 rounded-xl">🎓 면접: ${rec.interviewee}</span>
+                                    <span class="bg-teal-50 text-teal-800 border border-teal-200 text-xs font-extrabold px-2.5 py-1 rounded-xl">🧐 평가: ${rec.evaluator}</span>
+                                </div>
+                                <span class="block text-[11px] text-slate-400 font-medium mt-1.5">${rec.date}</span>
+                            </div>
+                            <div class="text-right shrink-0">
+                                <div class="text-xl font-black text-emerald-700 leading-none">${rec.totalScore}<span class="text-xs font-bold text-slate-400">/${rec.maxScore}</span></div>
+                                <span class="inline-block mt-1 text-[11px] font-extrabold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full">환산 ${percent}점</span>
+                            </div>
+                        </div>
+
+                        <!-- 영역별 요약 칩 -->
+                        <div class="flex flex-wrap gap-1.5">
+                            ${catBadges}
+                        </div>
+
+                        <!-- 잘한 점 & 보완할 점 피드백 박스 -->
+                        <div class="space-y-2 pt-1">
+                            <div class="bg-emerald-50/70 rounded-2xl p-3 border border-emerald-100">
+                                <span class="block text-[11px] font-black text-emerald-800 mb-0.5">👍 잘한 점</span>
+                                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${rec.goodPoint}</p>
+                            </div>
+                            <div class="bg-amber-50/70 rounded-2xl p-3 border border-amber-100">
+                                <span class="block text-[11px] font-black text-amber-800 mb-0.5">💡 보완할 점</span>
+                                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${rec.improvePoint}</p>
+                            </div>
+                        </div>
+
+                        <!-- 상세 문항별 점수 아코디언 -->
+                        ${isExpanded ? `
+                            <div class="pt-2 border-t border-slate-100 space-y-2">
+                                <span class="block text-xs font-black text-slate-700">📌 문항별 세부 채점 내역</span>
+                                <div class="space-y-1.5 bg-slate-50 p-3 rounded-2xl">
+                                    ${allQ.map((q, i) => {
+                                        const sc = rec.scores[q.id];
+                                        if (sc === undefined) return '';
+                                        return `
+                                            <div class="flex justify-between items-start gap-2 text-xs py-1 border-b border-slate-200/60 last:border-0">
+                                                <span class="text-slate-600 leading-snug"><strong class="text-emerald-700">${i + 1}.</strong> ${q.text}</span>
+                                                <span class="font-black px-2 py-0.5 rounded-md shrink-0 ${sc >= 4 ? 'bg-emerald-100 text-emerald-800' : sc === 3 ? 'bg-slate-200 text-slate-700' : 'bg-amber-100 text-amber-800'}">${sc}점</span>
+                                            </div>
+                                        `;
+                                    }).join('')}
+                                </div>
+                            </div>
+                        ` : ''}
+
+                        <!-- 하단 액션 버튼 바 -->
+                        <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                            <button type="button" onclick="toggleRecordDetail(${rec.id})" class="min-h-[40px] px-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs rounded-xl transition">
+                                ${isExpanded ? '세부 점수 접기 ▲' : '세부 점수 보기 ▼'}
+                            </button>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" onclick="copyRecordForKakao(${rec.id})" class="min-h-[40px] px-3 bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-extrabold text-xs rounded-xl flex items-center gap-1 transition">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i> 카톡 복사
+                                </button>
+                                <button type="button" onclick="deleteRecord(${rec.id})" class="min-h-[40px] px-2.5 bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-xs rounded-xl transition" title="기록 삭제">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        // ==========================================
+        // 6. [탭 3: 누적 통계 대시보드] 렌더링
+        // ==========================================
+        function setStatsTargetFilter(target) {
+            statsTargetFilter = target;
+            renderStatsDashboard();
+        }
+
+        function renderStatsDashboard() {
+            const totalCount = records.length;
+            const allPercentList = records.map(r => Math.round((r.totalScore / r.maxScore) * 100));
+            const avgTeamScore = totalCount > 0
+                ? Math.round(allPercentList.reduce((a, b) => a + b, 0) / totalCount)
+                : 0;
+            const totalCriteriaCount = getAllQuestions().length;
+
+            // 1. 팀 전체 요약
+            document.getElementById('stats-overview').innerHTML = `
+                <div class="bg-emerald-50 rounded-2xl p-3.5 border border-emerald-100">
+                    <span class="block text-[11px] font-bold text-emerald-700 mb-1">총 모의면접</span>
+                    <span class="text-2xl font-black text-emerald-900">${totalCount}<span class="text-xs font-bold ml-0.5">회</span></span>
+                </div>
+                <div class="bg-teal-50 rounded-2xl p-3.5 border border-teal-100">
+                    <span class="block text-[11px] font-bold text-teal-700 mb-1">전체 평균</span>
+                    <span class="text-2xl font-black text-teal-900">${avgTeamScore}<span class="text-xs font-bold ml-0.5">점</span></span>
+                </div>
+                <div class="bg-green-50 rounded-2xl p-3.5 border border-green-100">
+                    <span class="block text-[11px] font-bold text-green-700 mb-1">평가 기준 수</span>
+                    <span class="text-2xl font-black text-green-900">${totalCriteriaCount}<span class="text-xs font-bold ml-0.5">개</span></span>
+                </div>
+            `;
+
+            // 2. 학생별 누적 성적 비교
+            const memberStats = teamMembers.map(member => {
+                const myRecords = records.filter(r => r.interviewee === member);
+                const count = myRecords.length;
+                const avg = count > 0
+                    ? Math.round(myRecords.reduce((sum, r) => sum + (r.totalScore / r.maxScore) * 100, 0) / count)
+                    : 0;
+                return { name: member, count, avg };
+            });
+
+            const bestAvg = Math.max(...memberStats.map(m => m.avg));
+            const maxCount = Math.max(...memberStats.map(m => m.count));
+
+            document.getElementById('stats-members').innerHTML = memberStats.map(stat => {
+                const isTopAvg = stat.count > 0 && stat.avg === bestAvg;
+                const isMostActive = stat.count > 0 && stat.count === maxCount;
+                return `
+                    <div class="p-3.5 rounded-2xl border ${isTopAvg ? 'bg-emerald-50/70 border-emerald-300' : 'bg-slate-50/70 border-slate-100'}">
+                        <div class="flex justify-between items-center mb-2 gap-1 flex-wrap">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <span class="font-black text-slate-800 text-base">${stat.name}</span>
+                                <span class="text-[11px] font-bold text-slate-500 bg-white px-2 py-0.5 rounded-full border border-slate-200">면접 ${stat.count}회</span>
+                                ${isTopAvg ? `<span class="text-[10px] font-extrabold bg-emerald-600 text-white px-2 py-0.5 rounded-full">👑 최고 평균</span>` : ''}
+                                ${isMostActive ? `<span class="text-[10px] font-extrabold bg-teal-600 text-white px-2 py-0.5 rounded-full">🔥 최다 연습</span>` : ''}
+                            </div>
+                            <span class="text-base font-black text-emerald-700">${stat.count > 0 ? stat.avg + '점' : '기록 없음'}</span>
+                        </div>
+                        <div class="w-full h-3 bg-slate-200/80 rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full transition-all duration-500" style="width: ${stat.avg}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // 3. 4개 영역별 평균 달성률 분석 (전체 or 학생 선택 필터)
+            const filterTargets = ['ALL', ...teamMembers];
+            document.getElementById('stats-member-filter').innerHTML = filterTargets.map(target => {
+                const isSelected = statsTargetFilter === target;
+                const label = target === 'ALL' ? '👥 팀 전체' : `🎓 ${target}`;
+                return `
+                    <button type="button" onclick="setStatsTargetFilter('${target}')"
+                        class="min-h-[40px] px-3.5 py-1.5 rounded-xl font-extrabold text-xs whitespace-nowrap transition ${
+                            isSelected
+                            ? 'bg-emerald-600 text-white shadow-2xs'
+                            : 'bg-emerald-50 text-emerald-800 hover:bg-emerald-100'
+                        }">
+                        ${label}
+                    </button>
+                `;
+            }).join('');
+
+            const targetRecords = statsTargetFilter === 'ALL'
+                ? records
+                : records.filter(r => r.interviewee === statsTargetFilter);
+
+            const allQ = getAllQuestions();
+            document.getElementById('stats-categories').innerHTML = CATEGORY_INFO.map(cat => {
+                const catQs = allQ.filter(q => q.category === cat.name);
+                let totalEarned = 0;
+                let totalPossible = 0;
+
+                targetRecords.forEach(rec => {
+                    catQs.forEach(q => {
+                        if (rec.scores[q.id] !== undefined) {
+                            totalEarned += rec.scores[q.id];
+                            totalPossible += 5;
+                        }
+                    });
+                });
+
+                const rate = totalPossible > 0 ? Math.round((totalEarned / totalPossible) * 100) : 0;
+
+                return `
+                    <div>
+                        <div class="flex justify-between items-center text-xs sm:text-sm mb-1.5">
+                            <span class="font-extrabold text-slate-800">${cat.icon} ${cat.name}</span>
+                            <span class="font-black text-emerald-700">${totalPossible > 0 ? rate + '% 달성' : '데이터 없음'}</span>
+                        </div>
+                        <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full ${cat.bar} rounded-full transition-all duration-500" style="width: ${rate}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // 선택된 학생의 최근 보완할 점 모아보기
+            const feedbackBox = document.getElementById('stats-recent-feedback');
+            if (statsTargetFilter === 'ALL') {
+                feedbackBox.innerHTML = `
+                    <p class="text-xs text-center text-emerald-700 font-bold bg-emerald-50/70 py-2.5 rounded-2xl">
+                        위에서 학생 이름(${teamMembers.join('/')})을 누르면 최근 보완할 점을 모아볼 수 있어요!
+                    </p>
+                `;
+            } else if (targetRecords.length === 0) {
+                feedbackBox.innerHTML = `
+                    <p class="text-xs text-center text-slate-500 font-bold py-2">
+                        ${statsTargetFilter} 학생의 누적 평가 기록이 아직 없습니다.
+                    </p>
+                `;
+            } else {
+                feedbackBox.innerHTML = `
+                    <h3 class="text-xs font-black text-amber-800 mb-2">💡 ${statsTargetFilter} 학생의 최근 보완할 점 모아보기</h3>
+                    <div class="space-y-2">
+                        ${targetRecords.slice(0, 3).map(r => `
+                            <div class="bg-amber-50/70 border border-amber-100 rounded-2xl p-3 text-xs">
+                                <div class="flex justify-between text-[11px] font-bold text-amber-700 mb-1">
+                                    <span>🧐 평가: ${r.evaluator}</span>
+                                    <span>${r.date}</span>
+                                </div>
+                                <p class="text-slate-700 leading-relaxed">${r.improvePoint}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+        }
+
+        // ==========================================
+        // 7. 2인 1조 짝꿍 매칭 & 공수 교대 모달
+        // ==========================================
+        function openPairModal() {
+            // 현재 팀원 구성이 바뀌었을 수 있으므로 유효성 확인
+            const validMembers = new Set(teamMembers);
+            const isValid = currentPairs.every(p => validMembers.has(p.interviewer) && validMembers.has(p.student));
+            if (!isValid) {
+                currentPairs = [
+                    { interviewer: teamMembers[1], student: teamMembers[0] },
+                    { interviewer: teamMembers[3], student: teamMembers[2] }
+                ];
+            }
+            renderPairs();
+            document.getElementById('pair-modal').classList.remove('hidden');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function shufflePairs() {
+            const shuffled = [...teamMembers].sort(() => Math.random() - 0.5);
+            currentPairs = [
+                { interviewer: shuffled[0], student: shuffled[1] },
+                { interviewer: shuffled[2], student: shuffled[3] }
+            ];
+            renderPairs();
+            showToast('🎲 새로운 2인 1조 짝꿍이 매칭되었어요!');
+        }
+
+        function swapRoles() {
+            currentPairs = currentPairs.map(pair => ({
+                interviewer: pair.student,
+                student: pair.interviewer
+            }));
+            renderPairs();
+            showToast('🔄 면접관 ↔ 면접 학생 공수 교대 완료!');
+        }
+
+        function applyPairToForm(pairIdx) {
+            const pair = currentPairs[pairIdx];
+            if (!pair) return;
+            selectedEvaluator = pair.interviewer;
+            selectedInterviewee = pair.student;
+            closeModal('pair-modal');
+            switchTab('EVAL');
+            showToast(`📝 면접 학생(${pair.student}) · 평가 학생(${pair.interviewer}) 세팅 완료!`);
+        }
+
+        function renderPairs() {
+            const container = document.getElementById('pair-cards');
+            container.innerHTML = currentPairs.map((pair, idx) => `
+                <div class="bg-emerald-50/80 border border-emerald-200 rounded-2xl p-4 space-y-3">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-black text-emerald-800">${idx + 1}조 매칭</span>
+                        <span class="text-[11px] font-bold text-emerald-600">꼬리질문 실전 연습</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 text-center">
+                        <div class="bg-white p-2.5 rounded-xl border border-teal-200 shadow-2xs">
+                            <span class="block text-[11px] font-extrabold text-teal-700 mb-0.5">🧐 면접관 (평가)</span>
+                            <span class="text-base font-black text-slate-800">${pair.interviewer}</span>
+                        </div>
+                        <div class="bg-white p-2.5 rounded-xl border border-emerald-200 shadow-2xs">
+                            <span class="block text-[11px] font-extrabold text-emerald-700 mb-0.5">🎓 면접 학생</span>
+                            <span class="text-base font-black text-slate-800">${pair.student}</span>
+                        </div>
+                    </div>
+                    <button type="button" onclick="applyPairToForm(${idx})" class="w-full min-h-[42px] bg-white hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-300 font-extrabold text-xs rounded-xl transition">
+                        이 조 바로 채점하기 →
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // ==========================================
+        // 8. 팀원 이름 수정 & 추가 기준 문항 모달
+        // ==========================================
+        function openTeamModal() {
+            const container = document.getElementById('team-inputs-container');
+            container.innerHTML = teamMembers.map((name, idx) => `
+                <div>
+                    <label class="block text-xs font-extrabold text-slate-600 mb-1">팀원 ${idx + 1}</label>
+                    <input type="text" id="team-input-${idx}" value="${name}" required maxlength="10"
+                        class="w-full min-h-[46px] p-3 bg-emerald-50/60 border border-emerald-200 rounded-2xl font-bold text-center text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                </div>
+            `).join('');
+            document.getElementById('team-modal').classList.remove('hidden');
+        }
+
+        function saveTeamNames(e) {
+            e.preventDefault();
+            const newNames = [];
+            for (let i = 0; i < 4; i++) {
+                const val = document.getElementById(`team-input-${i}`).value.trim();
+                if (!val) {
+                    showToast('팀원 4명의 이름을 모두 입력해 주세요.');
+                    return;
+                }
+                newNames.push(val);
+            }
+
+            // 기존 기록의 이름도 함께 매핑 업데이트
+            const oldNames = [...teamMembers];
+            records = records.map(rec => {
+                const iIdx = oldNames.indexOf(rec.interviewee);
+                const eIdx = oldNames.indexOf(rec.evaluator);
+                return {
+                    ...rec,
+                    interviewee: iIdx !== -1 ? newNames[iIdx] : rec.interviewee,
+                    evaluator: eIdx !== -1 ? newNames[eIdx] : rec.evaluator
+                };
+            });
+
+            teamMembers = newNames;
+            selectedInterviewee = teamMembers[0];
+            selectedEvaluator = teamMembers[1];
+            historyFilter = 'ALL';
+            statsTargetFilter = 'ALL';
+
+            saveToStorage();
+            closeModal('team-modal');
+            updateHeaderInfo();
+            switchTab(currentTab);
+            showToast('✅ 팀원 이름이 업데이트되었습니다!');
+        }
+
+        function resetAllToDefault() {
+            teamMembers = [...DEFAULT_TEAM];
+            customQuestions = [];
+            records = [...SAMPLE_RECORDS];
+            selectedInterviewee = teamMembers[0];
+            selectedEvaluator = teamMembers[1];
+            historyFilter = 'ALL';
+            statsTargetFilter = 'ALL';
+            initDefaultScores();
+            saveToStorage();
+            closeModal('team-modal');
+            updateHeaderInfo();
+            switchTab('EVAL');
+            showToast('🔄 초기 샘플 데이터로 복원되었습니다.');
+        }
+
+        function openAddQuestionModal() {
+            document.getElementById('custom-q-text').value = '';
+            document.getElementById('add-q-modal').classList.remove('hidden');
+        }
+
+        function handleAddCustomQuestion(e) {
+            e.preventDefault();
+            const category = document.getElementById('custom-q-category').value;
+            const text = document.getElementById('custom-q-text').value.trim();
+            if (!text) return;
+
+            const newId = 'custom_' + Date.now();
+            customQuestions.push({
+                id: newId,
+                category: category,
+                text: text,
+                isOfficial: false
+            });
+            currentScores[newId] = 4;
+
+            saveToStorage();
+            closeModal('add-q-modal');
+            renderEvalQuestions();
+            showToast('➕ 우리 팀 평가 기준 문항이 추가되었어요!');
+        }
+
+        function deleteCustomQuestion(qId) {
+            customQuestions = customQuestions.filter(q => q.id !== qId);
+            delete currentScores[qId];
+            saveToStorage();
+            renderEvalQuestions();
+            showToast('추가 문항이 삭제되었습니다.');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+        }
+
+        // ==========================================
+        // 8-1. 데이터 백업 및 복원 기능
+        // ==========================================
+        function openBackupModal() {
+            const payload = {
+                version: 'gg_3_1_v2',
+                exportedAt: new Date().toISOString(),
+                teamMembers: teamMembers,
+                customQuestions: customQuestions,
+                records: records
+            };
+            document.getElementById('backup-export-text').value = JSON.stringify(payload);
+            document.getElementById('backup-import-text').value = '';
+            document.getElementById('backup-modal').classList.remove('hidden');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function copyBackupCode() {
+            const code = document.getElementById('backup-export-text').value;
+            const helper = document.getElementById('clipboard-helper');
+            helper.value = code;
+            helper.select();
+            try {
+                document.execCommand('copy');
+                showToast('📋 백업 코드가 복사되었어요! 카톡 나에게 보내기로 보관하세요.');
+            } catch (e) {
+                showToast('복사에 실패했습니다. 텍스트 박스를 길게 눌러 복사해 주세요.');
+            }
+        }
+
+        function downloadBackupFile() {
+            const code = document.getElementById('backup-export-text').value;
+            const blob = new Blob([code], { type: 'application/json;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            const today = new Date().toISOString().slice(0, 10);
+            a.href = url;
+            a.download = `광교고_모의면접_백업_${today}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('📥 백업 파일(.json) 다운로드 완료!');
+        }
+
+        function restoreBackupCode() {
+            const raw = document.getElementById('backup-import-text').value.trim();
+            if (!raw) {
+                showToast('복원할 백업 코드를 먼저 붙여넣어 주세요!');
+                return;
+            }
+            try {
+                const parsed = JSON.parse(raw);
+                if (!Array.isArray(parsed.teamMembers) || !Array.isArray(parsed.records)) {
+                    throw new Error('Invalid format');
+                }
+                teamMembers = parsed.teamMembers;
+                customQuestions = Array.isArray(parsed.customQuestions) ? parsed.customQuestions : [];
+                records = parsed.records;
+
+                selectedInterviewee = teamMembers[0];
+                selectedEvaluator = teamMembers[1];
+                historyFilter = 'ALL';
+                statsTargetFilter = 'ALL';
+
+                initDefaultScores();
+                saveToStorage();
+                closeModal('backup-modal');
+                updateHeaderInfo();
+                switchTab(currentTab);
+                showToast(`✅ 총 ${records.length}건의 평가 기록이 성공적으로 복원되었어요!`);
+            } catch (e) {
+                showToast('올바른 백업 코드가 아닙니다. 전체 코드를 빠짐없이 복사했는지 확인해 주세요.');
+            }
+        }
+
+        // ==========================================
+        // 9. 앱 최초 실행
+        // ==========================================
+        window.addEventListener('DOMContentLoaded', () => {
+            initDefaultScores();
+            updateHeaderInfo();
+            switchTab('EVAL');
+            if (window.lucide) lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
